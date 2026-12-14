@@ -2065,6 +2065,9 @@
   "Applies changes made to the object this menu was created from.": [
     "tgui:GreyscaleModifyMenu"
   ],
+  "Applies to all characters. Round traits can override this choice.": [
+    "tgui:sound"
+  ],
   "Apply": [
     "tgui:AdminTicketStats",
     "tgui:BountyBoard",
@@ -2620,6 +2623,9 @@
   ],
   "Audio": [
     "tgui:Radio"
+  ],
+  "Audio is muted. Turn on Enable announcement sounds first.": [
+    "tgui:sound"
   ],
   "Augment": [
     "tgui:trans_prosthetic"
@@ -5103,6 +5109,12 @@
   "Bubber": [
     "dm:labels"
   ],
+  "Bubber uses the classic welcome, distinct from the usual station voice, Lait.": [
+    "tgui:sound"
+  ],
+  "Bubber 使用经典开局欢迎音，和本站通常使用的 Lait 不同。": [
+    "tgui:sound"
+  ],
   "Bubbledragon Plushie": [
     "dm:labels"
   ],
@@ -6729,6 +6741,9 @@
   "Chonky": [
     "dm:labels"
   ],
+  "Choose Bubber for the classic welcome.": [
+    "tgui:sound"
+  ],
   "Choose Option": [
     "tgui:MessageMonitor"
   ],
@@ -6747,11 +6762,11 @@
   "Choose where messages using the soulcatcher verbs are sent.": [
     "tgui:Soulcatcher"
   ],
-  "Choose which announcer you'd like hear.": [
-    "tgui:sound"
-  ],
   "Choose which sound prompt to play on getting ghost polls. Disabled also hides their chat message.": [
     "tgui:sounds"
+  ],
+  "Choose your preferred announcer for all characters.": [
+    "tgui:sound"
   ],
   "Christianity": [
     "dm:labels"
@@ -13285,6 +13300,9 @@
   "First joined server": [
     "tgui:PlayerPanel"
   ],
+  "First welcome from this voice pack": [
+    "tgui:sound"
+  ],
   "Fish": [
     "dm:labels",
     "tgui:Aquarium",
@@ -13670,6 +13688,9 @@
   ],
   "Follow your leaders as closely as possible.": [
     "tgui:AntagInfoRevolution"
+  ],
+  "Follows the station, normally Lait. Choose Bubber for the classic welcome.": [
+    "tgui:sound"
   ],
   "Font": [
     "tgui:PlayerPanel"
@@ -15740,8 +15761,14 @@
     "tgui:DogborgSleeper",
     "tgui:Sleeper"
   ],
+  "Hear Bubber": [
+    "tgui:sound"
+  ],
   "Hear all messages": [
     "tgui:legacy_chat_toggles"
+  ],
+  "Hear selection": [
+    "tgui:sound"
   ],
   "Hearing": [
     "tgui:Soulcatcher"
@@ -22606,6 +22633,7 @@
     "tgui:AdminTicketStats"
   ],
   "Next Page": [
+    "tgui:CargoCatalog",
     "tgui:InfuserBook",
     "tgui:Newspaper",
     "tgui:SpellResults"
@@ -23398,6 +23426,7 @@
     "tgui:Interview"
   ],
   "No results found.": [
+    "tgui:CargoCatalog",
     "tgui:GenericUplink"
   ],
   "No robots detected": [
@@ -24493,6 +24522,9 @@
   ],
   "Only works for synths.": [
     "tgui:species_features"
+  ],
+  "Only you hear it. No changes are saved.": [
+    "tgui:sound"
   ],
   "Only {0} credit{1} for a chance{2}to win {3}!": [
     "tgui:SlotMachine"
@@ -27008,6 +27040,7 @@
     "tgui:AdminTicketStats"
   ],
   "Previous Page": [
+    "tgui:CargoCatalog",
     "tgui:Newspaper",
     "tgui:SpellResults"
   ],
@@ -30880,6 +30913,7 @@
     "tgui:ChemDispenser"
   ],
   "Search results": [
+    "tgui:CargoCatalog",
     "tgui:index"
   ],
   "Search results of \"{0}\"": [
@@ -34139,6 +34173,9 @@
   ],
   "Stop drying": [
     "tgui:SmartVend"
+  ],
+  "Stop preview": [
+    "tgui:sound"
   ],
   "Stop {0}": [
     "tgui:index"
@@ -43954,6 +43991,15 @@
   ],
   "∞ minutes": [
     "tgui:ExoscannerConsole"
+  ],
+  "想听经典开局欢迎音？请选择 Bubber。": [
+    "tgui:sound"
+  ],
+  "试听 Bubber": [
+    "tgui:sound"
+  ],
+  "跟随本站，通常使用 Lait。可选 Bubber 找回经典开局欢迎音。": [
+    "tgui:sound"
   ],
   "📊 No data available": [
     "tgui:AdminTicketStats"
