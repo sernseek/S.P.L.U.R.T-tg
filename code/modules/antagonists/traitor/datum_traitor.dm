@@ -221,7 +221,7 @@
 
 /datum/antagonist/traitor/ui_static_data(mob/user)
 	var/datum/component/uplink/uplink = uplink_ref?.resolve()
-	var/list/data = list()
+	var/list/data = ..()
 	data["has_codewords"] = should_give_codewords
 	if(should_give_codewords)
 		data["phrases"] = jointext(SStraitor.syndicate_code_phrase, ", ")
@@ -237,7 +237,6 @@
 	if(uplink)
 		data["uplink_intro"] = traitor_flavor["uplink"]
 		data["uplink_unlock_info"] = uplink.unlock_text
-	data["objectives"] = get_objectives()
 	return data
 
 /datum/antagonist/traitor/roundend_report()
