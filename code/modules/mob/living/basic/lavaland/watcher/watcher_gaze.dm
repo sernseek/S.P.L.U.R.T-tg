@@ -38,7 +38,12 @@
 	stage_timer = addtimer(CALLBACK(src, PROC_REF(show_indicator_overlay), "eye_pulse"), animation_time, TIMER_STOPPABLE)
 	StartCooldown(360 SECONDS, 360 SECONDS)
 	owner.visible_message(span_warning(LANG("datum.74759e38c807cd2b", list(owner))))
-	if (do_after(owner, delay = wait_delay, target = owner, cog_icon = null))
+	var/mob/living/gaze_owner = owner
+	ADD_TRAIT(gaze_owner, TRAIT_AI_MOVEMENT_HALTED, REF(src))
+	var/completed = do_after(owner, delay = wait_delay, target = owner, cog_icon = null)
+	if (!QDELETED(gaze_owner))
+		REMOVE_TRAIT(gaze_owner, TRAIT_AI_MOVEMENT_HALTED, REF(src))
+	if (completed)
 		trigger_effect()
 		proxmon_cleanup()
 	else
@@ -50,6 +55,8 @@
 	return TRUE
 
 /datum/action/cooldown/mob_cooldown/watcher_gaze/Destroy()
+	if (owner)
+		REMOVE_TRAIT(owner, TRAIT_AI_MOVEMENT_HALTED, REF(src))
 	proxmon_cleanup()
 	tracked_mobs.Cut()
 	deltimer(stage_timer)
@@ -57,6 +64,8 @@
 	return ..()
 
 /datum/action/cooldown/mob_cooldown/watcher_gaze/Remove(mob/removed_from)
+	if (removed_from)
+		REMOVE_TRAIT(removed_from, TRAIT_AI_MOVEMENT_HALTED, REF(src))
 	proxmon_cleanup()
 	tracked_mobs.Cut()
 	deltimer(stage_timer)
@@ -83,10 +92,12 @@
 		var/image/flashed_overlay = image(
 			icon = 'icons/effects/eldritch.dmi',
 			loc = viewer,
-			icon_state = "eye_flash"
+			icon_state = "eye_flash",
+			layer = ABOVE_ALL_MOB_LAYER,
 		)
 		flashed_overlay.pixel_w = -viewer.pixel_x
 		flashed_overlay.pixel_z = -viewer.pixel_y
+		SET_PLANE_EXPLICIT(flashed_overlay, ABOVE_LIGHTING_PLANE, viewer)
 		flick_overlay_global(flashed_overlay, show_to = GLOB.clients, duration = animation_time)
 	stage_timer = addtimer(CALLBACK(src, PROC_REF(hide_eye)), animation_time, TIMER_STOPPABLE)
 	var/mob/living/living_owner = owner
@@ -95,6 +106,8 @@
 /datum/action/cooldown/mob_cooldown/watcher_gaze/proc/valid_target(mob/living/viewer)
 	if (!istype(viewer) || IS_UNCONSCIOUS_OR_CRIT(viewer) || viewer == owner)
 		return FALSE
+	if (viewer.loc && viewer.loc == owner.loc)
+		return TRUE
 	if (!(viewer.dir & get_dir(viewer, owner)))
 		return FALSE
 	return TRUE
@@ -205,6 +218,8 @@
 	desc = "After a delay, burn and stun everyone looking at you."
 
 /datum/action/cooldown/mob_cooldown/watcher_gaze/fire/apply_effect(mob/living/viewer)
+	if (!viewer.flash_act(intensity = 4, affect_silicon = TRUE, visual = TRUE, length = 3 SECONDS))
+		return FALSE
 	to_chat(viewer, span_warning(LANG("datum.05a1ba6117df3e22", list(owner))))
 	viewer.Paralyze(3 SECONDS)
 	viewer.adjust_fire_stacks(10)
@@ -219,14 +234,18 @@
 	var/max_throw = 3
 
 /datum/action/cooldown/mob_cooldown/watcher_gaze/ice/apply_effect(mob/living/viewer)
-	if(!HAS_TRAIT(viewer, TRAIT_RESISTCOLD))
-		return
+	if (HAS_TRAIT(viewer, TRAIT_RESISTCOLD))
+		return FALSE
+	if (!viewer.flash_act(intensity = 4, affect_silicon = TRUE, visual = TRUE, length = 3 SECONDS))
+		return FALSE
 	to_chat(viewer, span_warning(LANG("datum.5e64601bd28a4f28", list(owner))))
 	viewer.apply_status_effect(/datum/status_effect/freon/watcher/extended)
+	var/throw_dir = get_dir(owner, get_step_away(viewer, owner)) || REVERSE_DIR(viewer.dir)
 	viewer.safe_throw_at(
-		target = get_edge_target_turf(owner, get_dir(owner, get_step_away(viewer, owner))),
+		target = get_edge_target_turf(owner, throw_dir),
 		range = max_throw,
 		speed = 1,
 		thrower = owner,
 		force = MOVE_FORCE_EXTREMELY_STRONG,
 	)
+	return TRUE
