@@ -185,6 +185,9 @@
 	if(ignore_next_glide)
 		ignore_next_glide = FALSE
 		return
+	// Redundant set_glide_size() calls (e.g. client/Move() re-applying visual_delay) must not pause drift.
+	if(glide_size == parent.glide_size)
+		return
 	var/glide_delay = round(ICON_SIZE_ALL / glide_size, 1) * world.tick_lag
 	drifting_loop.pause_for(glide_delay)
 	delayed = TRUE

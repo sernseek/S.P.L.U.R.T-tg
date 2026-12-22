@@ -1564,6 +1564,8 @@
 	var/turn_dir = 1
 
 	var/direction = get_dir(src, attacked_atom)
+	if(!direction && border_attack_visual_offset(attacked_atom))
+		direction = attacked_atom.dir
 	if(direction & NORTH)
 		pixel_y_diff = 8
 		turn_dir = prob(50) ? -1 : 1
