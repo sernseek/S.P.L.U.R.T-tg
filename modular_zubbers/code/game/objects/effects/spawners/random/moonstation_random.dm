@@ -354,6 +354,6 @@
 	)
 
 /obj/effect/spawner/random/burgerstation/loot/odd_safe/Initialize(mapload)
-	loot = GLOB.oddity_loot
+	loot = GLOB.oddity_loot.Copy()
 	. = ..()
 
