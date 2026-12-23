@@ -283,7 +283,13 @@
 
 /// Minor convenience function for creating each shrapnel piece with circle explosions, mostly stolen from the MIRV component
 /datum/component/pellet_cloud/proc/pew(atom/target, landmine_victim)
-	var/obj/projectile/pellet = new projectile_type(get_turf(parent))
+	var/turf/spawn_turf = get_turf(parent)
+	if(!spawn_turf)
+		terminated++
+		if(terminated == num_pellets)
+			finalize()
+		return
+	var/obj/projectile/pellet = new projectile_type(spawn_turf)
 
 	//Shooting Code:
 	pellet.spread = 0
