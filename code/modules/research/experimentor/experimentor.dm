@@ -103,16 +103,19 @@
 	update_appearance()
 	COOLDOWN_START(src, run_experiment, cooldown)
 
-/obj/machinery/rnd/experimentor/proc/show_start_message(message, type)
+/obj/machinery/rnd/experimentor/proc/show_start_message(message, type, include_src = TRUE)
+	// ZH EDIT CHANGE START - I18N - allow pre-localized full LANG() messages without prepending English "[src] "
+	var/full_message = include_src ? "[src] [message]" : message
 	switch(type)
 		if(MSG_TYPE_NOTICE)
-			visible_message(span_notice("[src] [message]"))
+			visible_message(span_notice(full_message))
 		if(MSG_TYPE_WARNING)
-			visible_message(span_warning("[src] [message]"))
+			visible_message(span_warning(full_message))
 		if(MSG_TYPE_DANGER)
-			visible_message(span_danger("[src] [message]"))
+			visible_message(span_danger(full_message))
 		else
-			visible_message(span_notice("[src] [message]"))
+			visible_message(span_notice(full_message))
+	// ZH EDIT CHANGE END
 
 /obj/machinery/rnd/experimentor/proc/is_critical_reaction()
 	return is_type_in_typecache(loaded_item, critical_items_typecache)
@@ -197,7 +200,7 @@
 	if(!isnull(loaded_item))
 		var/list/item_data = list()
 
-		item_data["name"] = loaded_item.name
+		item_data["name"] = loaded_item.lang_localize_name_for_display(loaded_item.name) // ZH EDIT CHANGE - I18N: 纯显示（act 仅用 eject/experiment） - ORIGINAL: item_data["name"] = loaded_item.name
 		item_data["icon"] = icon2base64(getFlatIcon(loaded_item, no_anim = TRUE))
 		item_data["isRelic"] = istype(loaded_item, /obj/item/assembly/relic)
 
