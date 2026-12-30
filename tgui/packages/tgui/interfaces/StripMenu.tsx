@@ -5,6 +5,11 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
+import {
+  defineMessage,
+  translateCurrent,
+  translateMessageCurrent,
+} from '../i18n';
 import { Window } from '../layouts';
 
 const ROWS = 6; // SKYRAT EDIT CHANGE
@@ -489,7 +494,10 @@ export const StripMenu = (props) => {
                       />
                     );
 
-                    tooltip = `obscured ${slot.displayName}`;
+                    tooltip = translateMessageCurrent(
+                      defineMessage('strip-menu.obscured-slot', 'obscured {0}'),
+                      [translateCurrent(slot.displayName)],
+                    );
                   }
 
                   return (
