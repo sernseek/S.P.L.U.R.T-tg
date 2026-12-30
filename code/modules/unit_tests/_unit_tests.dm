@@ -420,6 +420,7 @@
 #include "~zh\feedback_263_core_fixes.dm"
 #include "~zh\feedback_258_260_261_fixes.dm"
 #include "~zh\feedback_269_272_fixes.dm"
+#include "~zh\feedback_349_layering_fixes.dm"
 #include "~zh\global_list_immutability.dm"
 // ZH EDIT END
 // END_INCLUDE
