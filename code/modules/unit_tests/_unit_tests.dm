@@ -391,6 +391,7 @@
 // SPLURT EDIT END
 // ZH EDIT START - localization tests
 #include "~zh\bandaged_species_change.dm"
+#include "~zh\i18n_admin_pm_popup.dm"
 #include "~zh\i18n_chat_layers.dm"
 #include "~zh\i18n_display_boundary.dm"
 #include "~zh\i18n_display_leaks.dm"
