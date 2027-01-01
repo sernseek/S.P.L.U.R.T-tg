@@ -13250,7 +13250,8 @@
     "tgui:AntagInfoRevolution"
   ],
   "Find your own path.": [
-    "tgui:AntagInfoHereticV2"
+    "tgui:AntagInfoHereticV2",
+    "tgui:constants"
   ],
   "Fine": [
     "tgui:CrimeWatcher",
@@ -28904,6 +28905,9 @@
   "Reject": [
     "tgui:TtsVoiceReview"
   ],
+  "Reject Ascension": [
+    "tgui:constants"
+  ],
   "Reject incoming call(s)": [
     "tgui:Holopad"
   ],
@@ -33510,6 +33514,9 @@
   "Specific Target": [
     "tgui:constants"
   ],
+  "Specify Own Objectives": [
+    "tgui:constants"
+  ],
   "Specimen": [
     "tgui:Specimen"
   ],
@@ -38094,7 +38101,8 @@
     "tgui:AntagInfoRevolution"
   ],
   "Turn your back on the Mansus to accomplish a task of your choosing. Selecting this option will prevent you from ascending!": [
-    "tgui:AntagInfoHeretic"
+    "tgui:AntagInfoHeretic",
+    "tgui:constants"
   ],
   "Turret Control": [
     "tgui:AuxBaseConsole"
@@ -40996,6 +41004,7 @@
   ],
   "You are the {0}!": [
     "tgui:AntagInfoBrother",
+    "tgui:AntagInfoClock",
     "tgui:AntagInfoGeneric"
   ],
   "You are the {0}.": [
@@ -41368,7 +41377,7 @@
     "tgui:FoodPreferences"
   ],
   "Your current objectives": [
-    "tgui:Objectives"
+    "tgui:constants"
   ],
   "Your current objectives:": [
     "tgui:AntagInfoBloodsucker"
